@@ -21,7 +21,7 @@ sns.set_theme(style="whitegrid")
 # -------------------------------------------------------
 # 📁 LECTURA DE DATOS
 # -------------------------------------------------------
-dataset_EDA = pd.read_csv("ventas_GNV_Muestra.csv")
+dataset_EDA = pd.read_csv("Ventas_GNV_Muestra.csv")
 
 # Limpieza de columnas numéricas
 columnas_a_convertir = ["VEHICULOS_ATENDIDOS", "CANTIDAD_VOLUMEN_SUMINISTRADO", "NUMERO_DE_VENTAS"]
@@ -124,7 +124,7 @@ elif section == "Visualizaciones":
 elif section == "Mapa Interactivo":
     st.title("🗺️ Evolución espacial del suministro de GNV en Colombia")
 
-    dataset_geografico = gpd.read_file("MGN_ADM_MPIO_GRAFICO.shp")
+    dataset_geografico = gpd.read_file("colombia_municipios_simplificado.geojson")
     shapefile_util = dataset_geografico[["mpio_cdpmp", "mpio_cnmbr", "dpto_cnmbr", "geometry"]].copy()
     shapefile_util["mpio_cdpmp"] = shapefile_util["mpio_cdpmp"].astype(int)
     dataset_EDA["CODIGO_MUNICIPIO_DANE"] = dataset_EDA["CODIGO_MUNICIPIO_DANE"].astype(int)
